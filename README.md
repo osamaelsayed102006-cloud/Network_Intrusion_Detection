@@ -1,5 +1,9 @@
 # Network Intrusion Detection Using Deep Learning
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://network-intrusion-detection-osama.streamlit.app/)
+
+**Live Demo:** [Network Intrusion Detection App](https://network-intrusion-detection-osama.streamlit.app/)
+
 A binary network intrusion detection system built with **PyTorch** and **Artificial Neural Networks (ANNs)**. The project analyzes network traffic features to classify network flows as either **BENIGN** or **ATTACK** using the CIC-IDS2017 dataset.
 
 ## Project Overview
@@ -7,7 +11,6 @@ A binary network intrusion detection system built with **PyTorch** and **Artific
 This project uses a fully connected neural network to identify malicious network traffic.
 
 The system includes:
-
 - Data cleaning and preprocessing.
 - Handling missing and infinite values.
 - Feature scaling and train/test splitting.
