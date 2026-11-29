@@ -46,7 +46,7 @@ def get_model():
     return load_model("models")
 
 
-st.title("🛡️ Network Intrusion Detection System")
+st.title("Network Intrusion Detection System")
 
 st.markdown(
     "### AI-Powered Network Traffic Analysis"
@@ -62,9 +62,14 @@ st.divider()
 try:
     model, artifacts, device = get_model()
 
-    st.sidebar.success("Model Loaded Successfully")
+    st.sidebar.success(
+        "Model Loaded Successfully",
+        icon=None
+    )
 
-    st.sidebar.write(f"**Device:** {str(device).upper()}")
+    st.sidebar.write(
+        f"**Device:** {str(device).upper()}"
+    )
 
     st.sidebar.write(
         f"**Threshold:** {artifacts['threshold']}"
@@ -75,7 +80,10 @@ try:
     )
 
 except Exception as e:
-    st.error(f"Failed to load model: {e}")
+    st.error(
+        f"Failed to load model: {e}",
+        icon=None
+    )
     st.stop()
 
 
@@ -104,11 +112,15 @@ if uploaded_file is not None:
         data = pd.read_csv(uploaded_file)
 
         if data.empty:
-            st.warning("The uploaded CSV file is empty.")
+            st.warning(
+                "The uploaded CSV file is empty.",
+                icon=None
+            )
             st.stop()
 
         st.success(
-            f"Successfully uploaded: {uploaded_file.name}"
+            f"Successfully uploaded: {uploaded_file.name}",
+            icon=None
         )
 
         col1, col2, col3 = st.columns(3)
@@ -203,7 +215,8 @@ if uploaded_file is not None:
             status.empty()
 
             st.success(
-                "Network traffic analysis completed successfully!"
+                "Network traffic analysis completed successfully!",
+                icon=None
             )
 
 
@@ -351,13 +364,15 @@ if uploaded_file is not None:
                     )
 
                     st.warning(
-                        f"{attacks:,} suspicious network flows were detected."
+                        f"{attacks:,} suspicious network flows were detected.",
+                        icon=None
                     )
 
                 else:
 
                     st.success(
-                        "No suspicious network flows were detected."
+                        "No suspicious network flows were detected.",
+                        icon=None
                     )
 
             with attacks_tab:
@@ -390,7 +405,10 @@ if uploaded_file is not None:
 
                 else:
 
-                    st.success("No attacks detected.")
+                    st.success(
+                        "No attacks detected.",
+                        icon=None
+                    )
 
             with all_tab:
 
@@ -444,13 +462,15 @@ if uploaded_file is not None:
     except Exception as e:
 
         st.error(
-            f"Error processing CSV file: {e}"
+            f"Error processing CSV file: {e}",
+            icon=None
         )
 
 else:
 
     st.info(
-        "Upload a network traffic CSV file to start analyzing."
+        "Upload a network traffic CSV file to start analyzing.",
+        icon=None
     )
 
     st.markdown("""
